@@ -62,33 +62,33 @@ def create_subject(subject_code, name, section, teacher_id):
     return response.data
 
 def get_teacher_subject(teacher_id):
-    response = supabase.table("subjects").select("*, subjects_students(count), attendance_logs(timestamp)").eq("teacher_id", teacher_id).execute()
+    response = supabase.table("subjects").select("*, subject_students(count), attendance_logs(timestamp)").eq("teacher_id", teacher_id).execute()
     subjects = response.data
     
     for sub in subjects:
-        student_count = sub.get("subjects_students", [])
+        student_count = sub.get("subject_students", [])
         sub['total_students'] = student_count[0].get("count", 0) if student_count else 0
 
         attendance = sub.get("attendance_logs", [])
         unique_sessions = len(set(log.get("timestamp") for log in attendance if log.get("timestamp")))
         sub['total_classes'] = unique_sessions
         
-        sub.pop("subjects_students", None)
+        sub.pop("subject_students", None)
         sub.pop("attendance_logs", None)
         
     return subjects
 
 def enroll_student_to_subject(student_id, subject_id):
     data = {"student_id": student_id, "subject_id": subject_id}
-    response = supabase.table("subjects_students").insert(data).execute()
+    response = supabase.table("subject_students").insert(data).execute()
     return response.data
 
 def unenroll_student_to_subject(student_id, subject_id):
-    response=supabase.table("subjects_students").delete().eq("student_id", student_id).eq("subject_id", subject_id).execute()
+    response=supabase.table("subject_students").delete().eq("student_id", student_id).eq("subject_id", subject_id).execute()
     return response.data
 
 def get_student_subjects(student_id):
-    response = supabase.table("subjects_students").select("*, subjects(*)").eq("student_id", student_id).execute()
+    response = supabase.table("subject_students").select("*, subjects(*)").eq("student_id", student_id).execute()
     return response.data
 
 def get_student_attendance(student_id):
