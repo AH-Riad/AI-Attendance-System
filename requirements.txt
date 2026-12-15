@@ -9,8 +9,7 @@ scikit-learn
 dlib-bin
 # detect vector points
 git+https://github.com/ageitgey/face_recognition_models
-setuptools
-
+setuptools==80.9.0
 supabase
 bcrypt
 
