@@ -92,8 +92,15 @@ def teacher_tab_take_attendance():
     selected_subject_id = subjects_options[select_subject_label]
     
     st.divider()
+
+    if st.session_state.attendance_images:
+        st.header("Added Photos")
+        gallery_cols = st.columns(4)
         
-        
+        for idx, img in enumerate(st.session_state.attendance_images):
+            with gallery_cols[idx%4]:
+                st.image(img, width="stretch", caption=f"Photo {idx+1}")
+            
 def teacher_tab_manage_subjects():
     teacher_id = st.session_state.teacher_data['teacher_id']
     col, col2 = st.columns(2)
