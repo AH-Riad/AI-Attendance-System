@@ -4,6 +4,7 @@ SnapClass is a Streamlit-based attendance management application that uses AI-as
 
 **Live application:** https://snapclass-riad.streamlit.app  
 **Source code:** https://github.com/AH-Riad/AI-Attendance-System
+**Landing Page:** https://snap-class-landing-page-coral-eight.vercel.app/
 
 ---
 
