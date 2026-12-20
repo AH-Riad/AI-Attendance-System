@@ -2,9 +2,9 @@
 
 SnapClass is a Streamlit-based attendance management application that uses AI-assisted face recognition to help teachers record classroom attendance. Students can create a profile, sign in using their face, join subjects with a subject code or QR link, and review their attendance. Teachers can manage subjects, share enrollment links, analyze classroom photos, review attendance results, and save confirmed records.
 
-**Live application:** https://snapclass-riad.streamlit.app  
-**Source code:** https://github.com/AH-Riad/AI-Attendance-System
-**Landing Page:** https://snap-class-landing-page-coral-eight.vercel.app/
+- **Live application:** [SnapClass](https://snapclass-riad.streamlit.app)
+- **Source code:** [GitHub repository](https://github.com/AH-Riad/AI-Attendance-System)
+- **Landing page:** [Visit SnapClass landing page](https://snap-class-landing-page-coral-eight.vercel.app/)
 
 ---
 
